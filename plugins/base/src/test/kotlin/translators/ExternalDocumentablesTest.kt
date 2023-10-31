@@ -4,7 +4,8 @@
 
 package translators
 
-import org.jetbrains.dokka.analysis.kotlin.internal.ExternalDocumentablesProvider
+import org.jetbrains.dokka.analysis.kotlin.KotlinAnalysisPlugin
+import org.jetbrains.dokka.analysis.kotlin.documentable.ExternalDocumentableProvider
 import org.jetbrains.dokka.analysis.kotlin.internal.InternalKotlinAnalysisPlugin
 import org.jetbrains.dokka.base.testApi.testRunner.BaseAbstractTest
 import org.jetbrains.dokka.model.DClass
@@ -36,9 +37,9 @@ class ExternalDocumentablesTest : BaseAbstractTest() {
             """.trimIndent(),
             configuration
         ) {
-            lateinit var provider: ExternalDocumentablesProvider
+            lateinit var provider: ExternalDocumentableProvider
             pluginsSetupStage = {
-                provider = it.plugin<InternalKotlinAnalysisPlugin>().querySingle { externalDocumentablesProvider }
+                provider = it.plugin<KotlinAnalysisPlugin>().querySingle { externalDocumentableProvider }
             }
             documentablesTransformationStage = { mod ->
                 val entry = mod.packages.single().classlikes.single().cast<DClass>().supertypes.entries.single()
@@ -85,9 +86,9 @@ class ExternalDocumentablesTest : BaseAbstractTest() {
             """.trimIndent(),
             configuration
         ) {
-            lateinit var provider: ExternalDocumentablesProvider
+            lateinit var provider: ExternalDocumentableProvider
             pluginsSetupStage = {
-                provider = it.plugin<InternalKotlinAnalysisPlugin>().querySingle { externalDocumentablesProvider }
+                provider = it.plugin<KotlinAnalysisPlugin>().querySingle { externalDocumentableProvider }
             }
             documentablesTransformationStage = { mod ->
                 val entry = mod.packages.single().classlikes.single().cast<DClass>().supertypes.entries.single()
@@ -127,9 +128,9 @@ class ExternalDocumentablesTest : BaseAbstractTest() {
             """.trimIndent(),
             configuration
         ) {
-            lateinit var provider: ExternalDocumentablesProvider
+            lateinit var provider: ExternalDocumentableProvider
             pluginsSetupStage = {
-                provider = it.plugin<InternalKotlinAnalysisPlugin>().querySingle { externalDocumentablesProvider }
+                provider = it.plugin<KotlinAnalysisPlugin>().querySingle { externalDocumentableProvider }
             }
             documentablesTransformationStage = { mod ->
                 val entry = mod.packages.single().classlikes.single().cast<DClass>().supertypes.entries.single()

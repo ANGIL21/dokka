@@ -39,3 +39,24 @@ internal fun <T> withTempDirectory(logger: DokkaLogger? = null, block: (tempDire
         logger?.debug("Deleted temporary directory $tempDir")
     }
 }
+
+/**
+ * TODO [external-documentable-provider] add documentation
+ */
+fun getResourceAbsolutePath(resourcePath: String): String {
+    val resourceFile = getResourceFile(resourcePath)
+    require(resourceFile.exists()) {
+        "Resource file does not exist: $resourcePath"
+    }
+    return resourceFile.absolutePath
+}
+
+/**
+ * TODO [external-documentable-provider] add documentation
+ */
+fun getResourceFile(resourcePath: String): File {
+    val resource = object {}.javaClass.classLoader.getResource(resourcePath)?.file
+        ?: throw IllegalArgumentException("Resource not found: $resourcePath")
+
+    return File(resource)
+}
